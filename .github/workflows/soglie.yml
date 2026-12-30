@@ -1,0 +1,38 @@
+name: Cambia soglie
+run-name: "Soglie di ${{ inputs.locale }}"
+on:
+  workflow_dispatch:
+    inputs:
+      locale:
+        description: Locale
+        type: choice
+        required: true
+        options: [serra-tulsi, serra-orchidee, stalla, casa-comune, scuola, asilo]
+      min:
+        description: "Minimo in °C (vuoto = non cambiare)"
+      preavviso:
+        description: "Gradi di preavviso sopra il minimo (0 = nessuno)"
+      max:
+        description: "Massimo in °C (vuoto = non cambiare, no = nessuno)"
+permissions:
+  contents: write
+concurrency:
+  group: soglie
+jobs:
+  cambia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - env:
+          LOCALE: ${{ inputs.locale }}
+          MIN: ${{ inputs.min }}
+          MAX: ${{ inputs.max }}
+          PREAVVISO: ${{ inputs.preavviso }}
+        run: |
+          node raccolta/imposta-soglia.mjs
+          git config user.name "raccolta-temperature"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git diff --quiet || { git commit -qam "Soglie: $LOCALE"; git push; }

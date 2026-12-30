@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Temperature · Forme dell'Anima</title>
+<link rel="icon" href="icona.svg"><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:light;--bg:#f5f7f4;--sup:#fff;--txt:#191919;--txt2:#5c615c;--riga:#dfe4dd;--serie:#257de0;--banda:#257de026;--male:#b3261e;--male-bg:#fdecea;--att:#7a4f00;--att-bg:#fff3d6;--ok:#1e6b34;--ok-bg:#e5f3e8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111411;--sup:#191919;--txt:#efefef;--txt2:#a5a9a5;--riga:#333833;--serie:#338ced;--banda:#338ced33;--male:#ffb4ab;--male-bg:#4a1512;--att:#ffd68a;--att-bg:#423000;--ok:#9bd8aa;--ok-bg:#16351f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,sans-serif}
+main,header{max-width:1080px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;padding-bottom:0}
+h1{font-size:1.35rem;margin:0}h2{font-size:1.15rem;margin:0}h3{font-size:1rem;margin:24px 0 8px}
+.muto{color:var(--txt2);font-size:.875rem}
+.avviso{border-radius:10px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.male{background:var(--male-bg);color:var(--male)}.att{background:var(--att-bg);color:var(--att)}.ok{background:var(--ok-bg);color:var(--ok)}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.locale{font:inherit;color:inherit;text-align:left;background:var(--sup);border:1px solid var(--riga);border-radius:12px;padding:14px;cursor:pointer;display:block;width:100%}
+.locale[aria-pressed=true]{border-color:var(--serie);box-shadow:0 0 0 1px var(--serie)}
+.testa{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.valore{font-size:2.1rem;font-weight:650;line-height:1.2;margin:6px 0 2px}
+.etichetta{font-size:.78rem;font-weight:600;border-radius:99px;padding:2px 9px;white-space:nowrap}
+.mini{display:block;width:100%;height:44px;margin-top:8px}
+.scheda{background:var(--sup);border:1px solid var(--riga);border-radius:12px;padding:16px;margin-top:16px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.scelta{display:inline-flex;border:1px solid var(--riga);border-radius:8px;overflow:hidden}
+.scelta button{font:inherit;font-size:.9rem;border:0;background:none;color:inherit;padding:8px 12px;cursor:pointer}
+.scelta button[aria-pressed=true]{background:var(--serie);color:#fff}
+@media (prefers-color-scheme:dark){.scelta button[aria-pressed=true]{color:#0b0d0b}}
+:focus-visible{outline:2px solid var(--serie);outline-offset:2px}
+.numeri{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:16px 0}
+.numeri b{display:block;font-size:1.35rem}
+#grafico{position:relative;touch-action:pan-y}#grafico svg{display:block;width:100%;height:auto}
+#grafico text{fill:var(--txt2);font-size:12px;paint-order:stroke;stroke:var(--sup);stroke-width:4px}
+#punta{position:absolute;pointer-events:none;background:var(--txt);color:var(--sup);border-radius:6px;padding:5px 9px;font-size:.85rem;white-space:nowrap;top:0}
+.scorri{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:7px 10px;border-bottom:1px solid var(--riga);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+a,.link{color:var(--serie)}.link{font:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+details{margin-top:14px}summary{cursor:pointer}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><h1>Temperature Forme dell'Anima</h1><span class="muto" id="aggiornato"></span></header>
+<main>
+  <div id="demo" class="avviso att" hidden>Dati simulati: servono solo a mostrare l'app, non sono temperature reali.</div>
+  <div id="riepilogo" role="status"></div>
+  <div class="griglia" id="locali"></div>
+  <section class="scheda" id="dettaglio" hidden>
+    <div class="barra"><h2 id="titolo"></h2><div class="scelta" id="periodi" role="group" aria-label="Periodo"></div></div>
+    <p class="muto" id="soglie"></p>
+    <div id="grafico"></div>
+    <div class="numeri" id="numeri"></div>
+    <h3>Periodi fuori soglia</h3><div class="scorri" id="episodi"></div>
+    <details><summary>Dati in tabella</summary><p><button class="link" id="scarica">Scarica CSV</button></p><div class="scorri" id="tabella"></div></details>
+  </section>
+  <section class="scheda"><h2>Confronto fra i locali</h2><p class="muto" id="confrontoPeriodo"></p><div class="scorri" id="confronto"></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
