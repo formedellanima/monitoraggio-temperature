@@ -9,7 +9,7 @@ let C = {
   controllo: "",               // indirizzo Healthchecks: https://hc-ping.com/...
   config: "",                  // https://raw.githubusercontent.com/UTENTE/REPO/main/docs/config.json
   // Soglie di partenza, usate finche' non viene letto config.json
-  soglie: { nome: "Serra Tulsi", min: 10, preavviso: 2, max: 40, ripeti: 15, urgente: true },
+  soglie: { nome: "Serra Tulsi", min: 15, preavviso: 2, max: 40, ripeti: 15, urgente: true },
   // Solo sul dispositivo della stalla: avvia puntuale la raccolta dati
   github: "",                  // https://api.github.com/repos/UTENTE/REPO/actions/workflows/raccogli.yml/dispatches
   tokenGithub: ""              // token limitato a quel repository, permesso "Actions: write"

@@ -32,7 +32,8 @@ function shelly({ kvs = null, config = null } = {}) {
   };
   const src = readFileSync(new URL('../shelly/allarme.js', import.meta.url), 'utf8')
     .replace('ntfy: ""', 'ntfy: "canale"').replace('controllo: ""', 'controllo: "hc"').replace('config: ""', 'config: "cfg"')
-    .replace('github: ""', 'github: "gh"').replace('tokenGithub: ""', 'tokenGithub: "x"');
+    .replace('github: ""', 'github: "gh"').replace('tokenGithub: ""', 'tokenGithub: "x"')
+    .replace(/min: [-\d.]+, preavviso: [\d.]+, max: [\d.]+/, 'min: 10, preavviso: 2, max: 40'); // soglie fisse per le prove
   vm.runInNewContext(src, { Shelly, Timer: { set: (_, __, f) => { tick = f; } }, print() {} });
   const svuota = () => { while (attese.length) attese.shift()(); };
   svuota();
@@ -71,7 +72,7 @@ test('sonde: una guasta, tutte guaste, valore 85, ripristino', () => {
   s.t[100] = s.t[101] = 20; s.passa(1); assert.match(s.push[2].title, /ripristinata/);
 });
 test('soglie lette da config.json e ricordate al riavvio; config rotta ignorata', () => {
-  const s = shelly({ config: readFileSync(new URL('../docs/config.json', import.meta.url), 'utf8').replace(/"min":\s*10\b/, '"min": 18') });
+  const s = shelly({ config: readFileSync(new URL('../docs/config.json', import.meta.url), 'utf8').replace(/("id":\s*"serra-tulsi".*?"min":)\s*[-\d.]+/s, '$1 18') });
   s.t[100] = 17; s.passa(6); assert.match(s.push.at(-1).message, /minimo 18\.0/);
   const r = shelly({ kvs: s.kvs, config: '{rotto' }); r.t[100] = 17; r.passa(3); assert.match(r.push[0].title, /FREDDO/);
   assert.ok(s.sveglie > 0);
