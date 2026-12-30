@@ -2,7 +2,7 @@ name: Raccogli temperature
 on:
   schedule:
     - cron: "7,22,37,52 * * * *" # riserva: GitHub può ritardare questi avvii
-  workflow_dispatch: # avvio puntuale dal dispositivo di Casa Comune
+  workflow_dispatch: # avvio puntuale dal dispositivo della stalla
 permissions:
   contents: write
 concurrency:

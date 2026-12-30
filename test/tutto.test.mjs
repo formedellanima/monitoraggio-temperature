@@ -71,7 +71,7 @@ test('sonde: una guasta, tutte guaste, valore 85, ripristino', () => {
   s.t[100] = s.t[101] = 20; s.passa(1); assert.match(s.push[2].title, /ripristinata/);
 });
 test('soglie lette da config.json e ricordate al riavvio; config rotta ignorata', () => {
-  const s = shelly({ config: readFileSync(new URL('../docs/config.json', import.meta.url), 'utf8').replace('"min": 10', '"min": 18') });
+  const s = shelly({ config: readFileSync(new URL('../docs/config.json', import.meta.url), 'utf8').replace(/"min":\s*10\b/, '"min": 18') });
   s.t[100] = 17; s.passa(6); assert.match(s.push.at(-1).message, /minimo 18\.0/);
   const r = shelly({ kvs: s.kvs, config: '{rotto' }); r.t[100] = 17; r.passa(3); assert.match(r.push[0].title, /FREDDO/);
   assert.ok(s.sveglie > 0);

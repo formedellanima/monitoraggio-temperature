@@ -22,11 +22,11 @@ const base = suPages ? `https://raw.githubusercontent.com/${utente}/${repo}/dati
 let locali = [], letture = [], giorni = [], adesso = Date.now(), scelto = q.get('locale'), periodo = '24h';
 
 function simula() {
-  const passo = 15 * 6e4, base = { 'serra-tulsi': [17, 3], 'serra-orchidee': [20, 2.5], stalla: [9, 3], 'casa-comune': [6, 5], scuola: [17, 2.5], asilo: [17.5, 2.5] };
+  const passo = 15 * 6e4, base = { 'serra-tulsi': [17, 3], 'serra-orchidee': [20, 2.5], stalla: [9, 3], asilo: [17.5, 2.5] };
   const out = [], fine = Math.floor(adesso / passo) * passo;
   for (const [id, [m, a]] of Object.entries(base)) for (let i = 365 * 96; i >= 0; i--) {
     const ms = fine - i * passo, d = ms / GIORNO;
-    const esterna = ['casa-comune', 'stalla'].includes(id) ? 9 * Math.sin((d - 110) / 365 * 2 * Math.PI) + 5 : 0;
+    const esterna = id === 'stalla' ? 9 * Math.sin((d - 110) / 365 * 2 * Math.PI) + 5 : 0;
     let t = m + esterna + a * Math.sin((d % 1 - 0.35) * 2 * Math.PI) + Math.sin(d * 1.7 + m) + 0.3 * Math.sin(i * 12.9898);
     if (id === 'serra-tulsi' && i > 20 && i < 40) t -= 9 * Math.sin((i - 20) / 20 * Math.PI); // riscaldamento spento
     if (id === 'asilo' && i > 300 && i < 330) continue; // connessione caduta

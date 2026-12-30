@@ -3,8 +3,6 @@
     {"id":"serra-tulsi","nome":"Serra Tulsi","device":"","min":10,"preavviso":2,"max":40,"ripeti":15},
     {"id":"serra-orchidee","nome":"Serra Orchidee","device":"","min":15,"preavviso":2,"max":35,"ripeti":15},
     {"id":"stalla","nome":"Stalla","device":"","min":0,"preavviso":0,"max":null,"ripeti":60},
-    {"id":"casa-comune","nome":"Esterno Casa Comune","device":"","min":0,"preavviso":0,"max":null,"ripeti":360,"urgente":false},
-    {"id":"scuola","nome":"Scuola Elementare","device":"","min":5,"preavviso":0,"max":null,"ripeti":60},
     {"id":"asilo","nome":"Asilo Rurale","device":"","min":5,"preavviso":0,"max":null,"ripeti":60}
   ]
 }

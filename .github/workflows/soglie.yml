@@ -7,7 +7,7 @@ on:
         description: Locale
         type: choice
         required: true
-        options: [serra-tulsi, serra-orchidee, stalla, casa-comune, scuola, asilo]
+        options: [serra-tulsi, serra-orchidee, stalla, asilo]
       min:
         description: "Minimo in °C (vuoto = non cambiare)"
       preavviso:
